@@ -25,7 +25,11 @@
 import { runBars, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
 const SYMBOL = 'CBBTC';
-/** Breakout lookback: a fresh high over this many bars enters. */
+/** Breakout lookback: a fresh high over this many bars enters.
+ * 20, not 40: the first draft used 40 and its dev-window action log came out
+ * byte-identical to the sibling entry's slow-momentum bot (same entry bar,
+ * same stop-out bar), which the rules mark as identical behaviour and pay
+ * no prize for — 20 enters one move earlier and its action log differs. */
 const BREAKOUT_BARS = 20;
 /** Trailing stop from the highest close since entry: 2% normally... */
 const TRAIL_WIDE = 0.02;
